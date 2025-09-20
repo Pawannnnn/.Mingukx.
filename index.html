@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mingukx</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      color: #fff;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* Glass Box */
+    .glass-box {
+      margin: 0 auto;
+      padding: 25px;
+      width: 100%;
+      max-width: 340px;  /* default for mobile */
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.3s ease;
+      text-align: center;
+    }
+
+    .glass-box:hover { transform: scale(1.02); }
+
+    /* Logo */
+    .logo img {
+      width: 100px; height: 100px; border-radius: 50%;
+      margin-bottom: 15px; object-fit: cover;
+      border: 3px solid rgba(0, 255, 255, 0.3);
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+      transition: all 0.3s ease;
+    }
+    .logo img:hover { transform: scale(1.05) rotate(5deg); }
+
+    /* Extra Image */
+    .extra-image img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 12px;
+      margin: 0 auto 15px;
+      border: 2px solid rgba(0, 255, 255, 0.3);
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+      transition: 0.3s ease;
+    }
+    .extra-image img:hover { transform: scale(1.05); }
+
+    h1 { font-size: 1.8rem; color: #00ffaa; margin: 10px 0; }
+    h3 { font-size: 0.9rem; color: #00e5ff; margin-bottom: 20px; }
+
+    /* Profile Card */
+    .profile-card {
+      display: flex; align-items: center;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 12px; padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(0, 255, 255, 0.1);
+      transition: 0.3s ease;
+    }
+    .profile-card img {
+      width: 40px; height: 40px; border-radius: 50%;
+      margin-right: 12px; border: 2px solid rgba(0, 255, 255, 0.3);
+    }
+    .profile-card:hover { transform: scale(1.02); }
+    .profile-card .info h4 { margin: 0; color: #00ffff; font-size: 0.95rem; }
+    .profile-card .info p { margin: 5px 0 0; color: #ccc; font-size: 0.8rem; }
+
+    /* Social Icons */
+    .social-icons {
+      margin-top: 20px; display: flex;
+      justify-content: center; gap: 15px;
+    }
+    .social-icons a {
+      width: 40px; height: 40px; display: flex;
+      align-items: center; justify-content: center;
+      border-radius: 50%; font-size: 1.4rem;
+      color: #00ffaa; border: 1px solid rgba(0,255,255,0.2);
+      background: rgba(0,0,0,0.3);
+      transition: 0.3s ease;
+    }
+    .social-icons a:hover {
+      background: rgba(0, 255, 255, 0.3);
+      transform: scale(1.1) rotate(10deg);
+    }
+
+    /* Music button */
+    .music-btn {
+      position: absolute; top: 20px; left: 20px;
+      background: rgba(0,0,0,0.5);
+      padding: 12px; border-radius: 50%;
+      cursor: pointer;
+      border: 1px solid rgba(0,255,255,0.2);
+    }
+    .music-btn i { font-size: 1.2rem; color: #00ffaa; }
+
+    /* Particles */
+    .particle {
+      position: absolute; border-radius: 50%;
+      animation: float 15s infinite linear; opacity: 0.7;
+    }
+    @keyframes float {
+      0%{transform:translateY(0);}
+      100%{transform:translateY(-100vh);}
+    }
+
+    /* -------- Responsive for PC -------- */
+    @media (min-width: 768px) {
+      .glass-box { 
+        max-width: 500px; 
+        padding: 40px; 
+      }
+      .logo img { width: 140px; height: 140px; }
+      .extra-image img { max-width: 450px; }
+      h1 { font-size: 2.2rem; }
+      h3 { font-size: 1.1rem; }
+      .profile-card img { width: 70px; height: 70px; }
+      .profile-card .info h4 { font-size: 1.2rem; }
+      .profile-card .info p { font-size: 1rem; }
+      .social-icons a {
+        width: 55px; height: 55px; font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Music button -->
+  <div class="music-btn" onclick="toggleMusic()">
+    <i class="fa-solid fa-volume-xmark"></i>
+  </div>
+
+  <!-- Main Glass Box -->
+  <div class="profile-container">
+    <div class="glass-box">
+      <div class="logo">
+        <img src="https://files.catbox.moe/4xy430.jpg" alt="logo">
+      </div>
+
+      <!-- Extra Image above Mingukx -->
+      <div class="extra-image">
+        <img src="https://files.catbox.moe/uqbuw0.jpg" alt="extra image">
+      </div>
+
+      <h1>Mingukx</h1>
+      <h3>ʜᴏᴘᴇ ʏᴏᴜ ᴇɴᴊᴏʏ ᴍʏ ᴄᴏɴᴛᴇɴᴛ 🤍💜</h3>
+
+      <!-- Profile card -->
+      <div class="profile-card">
+        <img src="https://files.catbox.moe/4xy430.jpg" alt="profile">
+        <div class="info">
+          <h4>@Mingukxfmv</h4>
+          <p>last seen 50 minutes ago</p>
+        </div>
+      </div>
+
+      <!-- Social Icons -->
+      <div class="social-icons">
+        <a href="https://www.instagram.com/_mingukx?igsh=MWduaXpwbnA3aHo1ag%3D%3D&utm_source=qr"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.youtube.com/@Mingukxfmv"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="bg-music" loop>
+    <source src="https://files.catbox.moe/xgfot7.mp4" type="audio/mpeg">
+  </audio>
+
+  <!-- Particles -->
+  <div class="particle" style="top:20%; left:10%; width:5px; height:5px; background:#00e5ff;"></div>
+  <div class="particle" style="top:60%; left:80%; width:4px; height:4px; background:#ff00aa;"></div>
+  <div class="particle" style="top:80%; left:30%; width:3px; height:3px; background:#00ffaa;"></div>
+
+  <script>
+    let playing = false;
+    const music = document.getElementById("bg-music");
+    const icon = document.querySelector(".music-btn i");
+
+    function toggleMusic() {
+      if (playing) {
+        music.pause();
+        icon.classList.replace("fa-volume-high", "fa-volume-xmark");
+      } else {
+        music.play();
+        icon.classList.replace("fa-volume-xmark", "fa-volume-high");
+      }
+      playing = !playing;
+    }
+  </script>
+</body>
+</html>
